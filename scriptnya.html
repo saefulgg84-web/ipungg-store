@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scriptnya — contoh seperti lynk.id/page/aks1w</title>
+  <style>
+    /* Reset sederhana */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, Arial, sans-serif; }
+    body { background: #fafafa; color: #111; line-height: 1.4; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header { background: linear-gradient(90deg,#0f172a,#0b1220); color: #fff; padding: 14px 16px; position: sticky; top:0; z-index: 50; }
+    .container { max-width: 980px; margin: 0 auto; }
+    .nav { display:flex; align-items:center; gap:12px; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .logo { width:40px; height:40px; background:#fff2; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; color:#fff; }
+    .brand h1 { font-size:16px; letter-spacing:0.2px; }
+    .actions { display:flex; gap:10px; align-items:center; }
+    .icon-btn { background:transparent; border:1px solid rgba(255,255,255,0.08); padding:8px 10px; border-radius:8px; color:#fff; cursor:pointer; }
+
+    /* Main content */
+    main { padding:24px 16px; }
+    .profile { display:flex; gap:16px; align-items:center; margin-bottom:18px; }
+    .avatar { width:72px; height:72px; border-radius:12px; background:linear-gradient(180deg,#ffd6a5,#ffb4a2); display:flex; align-items:center; justify-content:center; font-size:28px; color:#111; }
+    .profile .meta { display:flex; flex-direction:column; gap:6px; }
+    .meta .handle { font-weight:700; }
+    .meta .sub { color:#556; font-size:13px; }
+
+    /* Links grid */
+    .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px; }
+    .card { background:#fff; border-radius:12px; padding:12px; box-shadow: 0 6px 18px rgba(15,23,42,0.06); display:flex; align-items:center; gap:12px; border:1px solid #f0f0f0; }
+    .thumb { width:56px; height:56px; border-radius:8px; background:#eef; display:flex; align-items:center; justify-content:center; font-weight:700; color:#0f172a; }
+    .card .info { flex:1; display:flex; flex-direction:column; gap:4px; }
+    .title { font-weight:700; font-size:15px; }
+    .subtitle { font-size:13px; color:#666; }
+
+    .card .cta { margin-left:auto; display:flex; gap:8px; align-items:center; }
+    .btn { padding:8px 12px; border-radius:8px; border:0; cursor:pointer; font-weight:600; }
+    .btn.primary { background:#0f172a; color:#fff; }
+    .btn.ghost { background:transparent; border:1px solid #e6e6e6; }
+
+    /* Footer small */
+    footer { margin-top:20px; text-align:center; color:#666; font-size:13px; padding-bottom:40px; }
+
+    /* Modal */
+    .modal-backdrop { position:fixed; inset:0; background:rgba(2,6,23,0.45); display:none; align-items:center; justify-content:center; z-index:80; }
+    .modal { background:#fff; width:92%; max-width:520px; border-radius:12px; padding:16px; box-shadow:0 20px 40px rgba(2,6,23,0.3); }
+    .modal header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+    .close { background:transparent; border:0; font-size:18px; cursor:pointer; }
+
+    /* tiny responsive tweaks */
+    @media (max-width:520px){ .meta .handle { font-size:15px } .brand h1{ font-size:14px } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <h1>lynk.id - @scriptnya (contoh)</h1>
+          <div style="font-size:12px; color:rgba(255,255,255,0.85)">Link list / katalog script</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="icon-btn" id="btn-cart">Cart (0)</button>
+        <button class="icon-btn" id="btn-report">Report</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="profile">
+      <div class="avatar">S</div>
+      <div class="meta">
+        <div class="handle">@scriptnya</div>
+        <div class="sub">Kumpulan script & bot — made with 💙</div>
+        <div style="margin-top:6px;">
+          <a href="#" style="margin-right:8px;">wa.me</a>
+          <a href="#" style="margin-right:8px;">YouTube</a>
+          <a href="#" style="margin-right:8px;">Instagram</a>
+          <a href="#">TikTok</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="links" id="links">
+        <article class="card">
+          <div class="thumb">Z</div>
+          <div class="info">
+            <div class="title">SCRIPT BOT ZENITSU-MD</div>
+            <div class="subtitle">Unduh / lihat detail</div>
+          </div>
+          <div class="cta">
+            <button class="btn ghost" onclick="openLink('#')">Link</button>
+            <button class="btn primary" onclick="addToCart('SCRIPT BOT ZENITSU-MD')">Buy Now</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">F</div>
+          <div class="info">
+            <div class="title">SCRIPT BOT FURINA-MD V9</div>
+            <div class="subtitle">Versi terbaru</div>
+          </div>
+          <div class="cta">
+            <button class="btn ghost" onclick="openLink('#')">Link</button>
+            <button class="btn primary" onclick="addToCart('SCRIPT BOT FURINA-MD V9')">Buy Now</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">E</div>
+          <div class="info">
+            <div class="title">SCRIPT BOT ENCORE-MD</div>
+            <div class="subtitle">Support & updates</div>
+          </div>
+          <div class="cta">
+            <button class="btn ghost" onclick="openLink('#')">Link</button>
+            <button class="btn primary" onclick="addToCart('SCRIPT BOT ENCORE-MD')">Buy Now</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      dibuat dengan — contoh template mirror dari lynk.id/page/aks1w. Anda bisa menambah / hapus item sesuai kebutuhan.
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="cart-modal">
+    <div class="modal">
+      <header>
+        <h3>Cart (<span id="cart-count">0</span>)</h3>
+        <button class="close" onclick="closeModal('cart-modal')">&times;</button>
+      </header>
+      <div id="cart-items" style="min-height:80px;"><em>Cart kosong</em></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="btn ghost" onclick="closeModal('cart-modal')">Continue Shopping</button>
+        <button class="btn primary" onclick="checkout()">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="report-modal">
+    <div class="modal">
+      <header>
+        <h3>Report / Laporkan</h3>
+        <button class="close" onclick="closeModal('report-modal')">&times;</button>
+      </header>
+      <div style="gap:8px; display:flex; flex-direction:column;">
+        <label>
+          <div style="font-weight:600; margin-bottom:6px;">Apa yang ingin Anda laporkan?</div>
+          <select id="report-type" style="width:100%; padding:8px; border-radius:8px;">
+            <option>Spam, Malware atau Phishing</option>
+            <option>Konten seksual</option>
+            <option>Hate Speech / Pelecehan</option>
+            <option>Plagiarisme</option>
+            <option>Hal lain</option>
+          </select>
+        </label>
+
+        <label>
+          <div style="margin-top:6px; font-weight:600; margin-bottom:6px;">Keterangan (opsional)</div>
+          <textarea id="report-desc" rows="4" style="width:100%; padding:8px; border-radius:8px;"></textarea>
+        </label>
+
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+          <button class="btn ghost" onclick="closeModal('report-modal')">Batal</button>
+          <button class="btn primary" onclick="sendReport()">Kirim Report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cart = [];
+    function addToCart(name) {
+      cart.push({ name, qty: 1 });
+      updateCartUI();
+      openModal('cart-modal');
+    }
+    function updateCartUI() {
+      document.getElementById('cart-count').textContent = cart.length;
+      const container = document.getElementById('cart-items');
+      if (!cart.length) { container.innerHTML = '<em>Cart kosong</em>'; return; }
+      container.innerHTML = '';
+      cart.forEach((it, i) => {
+        const el = document.createElement('div');
+        el.style.display = 'flex';
+        el.style.justifyContent = 'space-between';
+        el.style.padding = '8px 0';
+        el.innerHTML = '<div>' + it.name + '</div><div><button onclick="removeFromCart(' + i + ')" style="background:#fee;border:0;border-radius:6px;padding:4px 8px;cursor:pointer">Hapus</button></div>';
+        container.appendChild(el);
+      });
+    }
+    function removeFromCart(idx) { cart.splice(idx,1); updateCartUI(); }
+    function checkout() { if (!cart.length) { alert('Cart masih kosong.'); return; } alert('Terima kasih — (demo) akan diarahkan ke halaman pembayaran.'); cart.length = 0; updateCartUI(); closeModal('cart-modal'); }
+    function openModal(id){ document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id){ document.getElementById(id).style.display = 'none'; }
+    document.getElementById('btn-cart').addEventListener('click', ()=> openModal('cart-modal'));
+    document.getElementById('btn-report').addEventListener('click', ()=> openModal('report-modal'));
+    function sendReport(){ const type = document.getElementById('report-type').value; const desc = document.getElementById('report-desc').value; console.log('REPORT', { type, desc }); alert('Terima kasih. Laporan Anda telah dikirim (demo).'); document.getElementById('report-desc').value = ''; closeModal('report-modal'); }
+    function openLink(url){ window.open(url, '_blank'); }
+  </script>
+</body>
+</html>
